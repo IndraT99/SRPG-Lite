@@ -4,13 +4,17 @@
 
 [resource]
 script = ExtResource("1_lwyqq")
-override_name = ""
-expertise = ""
+override_name = "Cinder Warden"
+expertise = "Grave Captain"
+lore_title = "Ashen Bulwark"
 strategy = 0
 level = 1
 sprite = "res://assets/textures/actor/mob/chr_pawn_skeleton_cpt.png"
 movement = 3
-jump = 1.0
-max_health = 20
+jump = 1.5
+max_health = 42
+max_mp = 20
 attack_range = 1
-attack_power = 20
+attack_power = 17
+defense = 4
+crit_rate = 12

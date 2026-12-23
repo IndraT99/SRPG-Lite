@@ -14,10 +14,12 @@ const MIN_HEIGHT_TO_JUMP: int = 1
 ## Strength of gravity applied to the pawn
 const GRAVITY_STRENGTH: int = 6
 ## Minimum time required for an attack animation
-const MIN_TIME_FOR_ATTACK: float = 1.0
+const MIN_TIME_FOR_ATTACK: float = 0.85
 ## Number of frames in the pawn's animation
 const ANIMATION_FRAMES: int = 1
 
+## Whether this pawn has been defeated and cleared from play
+var is_defeated: bool = false
 ## Whether the pawn's HUD is currently enabled
 var pawn_hud_enabled: bool = false
 ## Whether the pawn can move

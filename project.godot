@@ -10,16 +10,18 @@ config_version=5
 
 [application]
 
-config/name="Godot Tactical RPG"
-config/description="A project by @ramaureirac and @mbusson"
-config/version="4.3"
+config/name="Niskala: Crown of Ashes"
+config/description="Niskala: Crown of Ashes — Dark-Fantasy 3D Tactical Grid RPG"
+config/version="1.0.0"
 run/main_scene="res://assets/scene/main.tscn"
 config/features=PackedStringArray("4.3", "Mobile")
 config/icon="res://assets/textures/ui/icons/icon.png"
 
-[autoload]
+[display]
 
-DebugMenu="*res://addons/debug_menu/debug_menu.tscn"
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
 
 [debug]
 
@@ -27,10 +29,6 @@ gdscript/warnings/untyped_declaration=1
 gdscript/warnings/inferred_declaration=1
 gdscript/warnings/unsafe_cast=1
 gdscript/warnings/unsafe_call_argument=1
-
-[editor_plugins]
-
-enabled=PackedStringArray("res://addons/code_fold_unfold/plugin.cfg", "res://addons/collapse_folders/plugin.cfg", "res://addons/debug_menu/plugin.cfg", "res://addons/script-tabs/plugin.cfg")
 
 [file_customization]
 

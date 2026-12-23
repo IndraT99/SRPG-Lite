@@ -4,13 +4,17 @@
 
 [resource]
 script = ExtResource("1_k2p1h")
-override_name = ""
-expertise = "Cleric"
+override_name = "Seraphina"
+expertise = "Astral Luminary"
+lore_title = "Starlight Oracle"
 strategy = 4
 level = 1
 sprite = "res://assets/textures/actor/character/chr_pawn_mage.png"
 movement = 4
 jump = 2.0
-max_health = 35
+max_health = 36
+max_mp = 55
 attack_range = 3
-attack_power = 12
+attack_power = 13
+defense = 2
+crit_rate = 10

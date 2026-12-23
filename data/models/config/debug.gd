@@ -6,7 +6,7 @@ extends RefCounted
 ## without spamming the console. It uses color-coded rich text for better readability.
 
 ## Enables or disables debug mode.
-static var debug_enabled: bool = true
+static var debug_enabled: bool = false
 static var visual_debug: bool = false # mouse cursor raycast, etc -- false by default (because visually invasive)
 
 ## Dictionary of color codes for different debug message types.
@@ -24,35 +24,35 @@ const DEBUG_COLORS: Dictionary = {
 static var debug_dict: Dictionary = {
 	"participant_turn": {
 		"tmp": null, "old": null,
-		"message": "[ --- Turn Update --- ] 👾 Switched participant: ", 
+		"message": "[Niskala Tactics] Turn switched: ", 
 		"color": "magenta",
 		"type": "bool",
-		"bool_strings": ["Player", "Opponent"]
+		"bool_strings": ["Vanguard", "Ashen Legion"]
 		},
 	"turn_stage": {
 		"tmp": null, "old": null,
-		"message": "🎮 -> Turn stage: ", 
+		"message": "[Niskala Tactics] Stage: ", 
 		"color": "yellow",
 		"type": "concat1"
 		},
 	"pawn": {
 		"tmp": null, "old": null,
-		"message": "[ 👾 ] New pawn selected: ", 
+		"message": "[Niskala Tactics] Active unit: ", 
 		"color": "green",
 		"type": "concat1"
 		},
 	"cam": {
 		"tmp": null, "old": null,
-		"message": "[ 📷 ] Camera focuses on: ", 
+		"message": "[Niskala Tactics] Camera focus: ", 
 		"color": "cyan",
 		"type": "concat1"
 		},
 	"player_can_act": {
 		"tmp": null, "old": null,
-		"message": "[ 👾 ] Can player act? ", 
+		"message": "[Niskala Tactics] Vanguard can act? ", 
 		"color": "purple",
 		"type": "bool",
-		"bool_strings": ["-> YES", "-x NO"]
+		"bool_strings": ["YES", "NO"]
 		},
 	"nearest_target_found": {
 		"tmp": null, "old": null, "type": "concat1",

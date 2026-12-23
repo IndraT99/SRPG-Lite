@@ -4,13 +4,17 @@
 
 [resource]
 script = ExtResource("1_rulxp")
-override_name = ""
-expertise = ""
+override_name = "Void Necrolyte"
+expertise = "Ash Weaver"
+lore_title = "Blight Channeler"
 strategy = 3
 level = 1
 sprite = "res://assets/textures/actor/mob/chr_pawn_skeleton_mage.png"
 movement = 4
-jump = 1.0
-max_health = 10
-attack_range = 3
-attack_power = 12
+jump = 1.5
+max_health = 24
+max_mp = 40
+attack_range = 4
+attack_power = 14
+defense = 1
+crit_rate = 12

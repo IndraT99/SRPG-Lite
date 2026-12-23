@@ -4,13 +4,17 @@
 
 [resource]
 script = ExtResource("1_nbj3d")
-override_name = ""
-expertise = ""
+override_name = "Ashen Stalker"
+expertise = "Bone Skirmisher"
+lore_title = "Risen Scout"
 strategy = 1
 level = 1
 sprite = "res://assets/textures/actor/mob/chr_pawn_skeleton.png"
-movement = 5
-jump = 1.0
-max_health = 12
-attack_range = 6
-attack_power = 10
+movement = 4
+jump = 1.5
+max_health = 24
+max_mp = 15
+attack_range = 3
+attack_power = 12
+defense = 1
+crit_rate = 8

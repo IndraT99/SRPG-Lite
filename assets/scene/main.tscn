@@ -3,8 +3,7 @@
 [ext_resource type="Script" path="res://data/main.gd" id="1_pra24"]
 [ext_resource type="PackedScene" uid="uid://1ujfoei6r514" path="res://data/modules/tactics/camera/camera.tscn" id="2_j6uwt"]
 [ext_resource type="PackedScene" uid="uid://bky8ul2628kxw" path="res://data/modules/tactics/controls/controls.tscn" id="3_swndv"]
-
-[sub_resource type="ImageTexture" id="ImageTexture_sa2p4"]
+[ext_resource type="Texture2D" path="res://assets/textures/ui/icons/icon.png" id="4_crest"]
 
 [node name="Main" type="Node"]
 script = ExtResource("1_pra24")
@@ -22,19 +21,258 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="MapSelector" type="CenterContainer" parent="UI"]
+[node name="TitleScreen" type="ColorRect" parent="UI"]
+unique_name_in_owner = true
 layout_mode = 1
-anchors_preset = -1
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.04, 0.05, 0.08, 1)
 
-[node name="LoadMap0" type="Button" parent="UI/MapSelector"]
+[node name="Center" type="CenterContainer" parent="UI/TitleScreen"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Layout" type="VBoxContainer" parent="UI/TitleScreen/Center"]
+custom_minimum_size = Vector2(960, 0)
 layout_mode = 2
-text = "Map 1"
-icon = SubResource("ImageTexture_sa2p4")
+theme_override_constants/separation = 18
+alignment = 1
+
+[node name="Header" type="HBoxContainer" parent="UI/TitleScreen/Center/Layout"]
+layout_mode = 2
+theme_override_constants/separation = 22
+alignment = 1
+
+[node name="Crest" type="TextureRect" parent="UI/TitleScreen/Center/Layout/Header"]
+custom_minimum_size = Vector2(104, 104)
+layout_mode = 2
+texture = ExtResource("4_crest")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TitleText" type="VBoxContainer" parent="UI/TitleScreen/Center/Layout/Header"]
+layout_mode = 2
+alignment = 1
+
+[node name="GameTitle" type="Label" parent="UI/TitleScreen/Center/Layout/Header/TitleText"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.97, 0.82, 0.43, 1)
+theme_override_font_sizes/font_size = 40
+text = "NISKALA: CROWN OF ASHES"
+
+[node name="GameSubtitle" type="Label" parent="UI/TitleScreen/Center/Layout/Header/TitleText"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.86, 0.34, 0.38, 1)
+theme_override_font_sizes/font_size = 16
+text = "TACTICAL  GRID  CHRONICLES"
+
+[node name="LoreBlurb" type="Label" parent="UI/TitleScreen/Center/Layout"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.76, 0.74, 0.72, 1)
+text = "When the Sovereign Ember shattered, the Ashen Legion rose from ruined citadels. Command four sworn heroes across three tactical battlegrounds to reclaim the Crown of Ashes."
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="ChapterCards" type="HBoxContainer" parent="UI/TitleScreen/Center/Layout"]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="Ch1Card" type="PanelContainer" parent="UI/TitleScreen/Center/Layout/ChapterCards"]
+custom_minimum_size = Vector2(300, 220)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="VBox" type="VBoxContainer" parent="UI/TitleScreen/Center/Layout/ChapterCards/Ch1Card"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Ch1Badge" type="Label" parent="UI/TitleScreen/Center/Layout/ChapterCards/Ch1Card/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.8, 0.4, 1)
+text = "CHAPTER I  •  THREAT: MODERATE"
+
+[node name="Ch1Title" type="Label" parent="UI/TitleScreen/Center/Layout/ChapterCards/Ch1Card/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Outpost of Whispers"
+
+[node name="Ch1Desc" type="Label" parent="UI/TitleScreen/Center/Layout/ChapterCards/Ch1Card/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.72, 0.71, 0.7, 1)
+text = "Hold the dusk stone ridge against 3 Ashen Stalkers, 1 Cinder Warden, and 1 Void Necrolyte."
+autowrap_mode = 2
+
+[node name="PlayCh1Btn" type="Button" parent="UI/TitleScreen/Center/Layout/ChapterCards/Ch1Card/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+text = "Deploy Vanguard"
+
+[node name="Ch2Card" type="PanelContainer" parent="UI/TitleScreen/Center/Layout/ChapterCards"]
+custom_minimum_size = Vector2(300, 220)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="VBox" type="VBoxContainer" parent="UI/TitleScreen/Center/Layout/ChapterCards/Ch2Card"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Ch2Badge" type="Label" parent="UI/TitleScreen/Center/Layout/ChapterCards/Ch2Card/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.45, 0.82, 1, 1)
+text = "CHAPTER II  •  THREAT: HIGH"
+
+[node name="Ch2Title" type="Label" parent="UI/TitleScreen/Center/Layout/ChapterCards/Ch2Card/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Sunken Sanctum"
+
+[node name="Ch2Desc" type="Label" parent="UI/TitleScreen/Center/Layout/ChapterCards/Ch2Card/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.72, 0.71, 0.7, 1)
+text = "Moonlit ruins guarded by 2 Cinder Wardens, 2 Void Necrolytes, and 2 flanking Ashen Stalkers."
+autowrap_mode = 2
+
+[node name="PlayCh2Btn" type="Button" parent="UI/TitleScreen/Center/Layout/ChapterCards/Ch2Card/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+text = "Deploy Vanguard"
+
+[node name="Ch3Card" type="PanelContainer" parent="UI/TitleScreen/Center/Layout/ChapterCards"]
+custom_minimum_size = Vector2(300, 220)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="VBox" type="VBoxContainer" parent="UI/TitleScreen/Center/Layout/ChapterCards/Ch3Card"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Ch3Badge" type="Label" parent="UI/TitleScreen/Center/Layout/ChapterCards/Ch3Card/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.36, 0.4, 1)
+text = "CHAPTER III  •  THREAT: SOVEREIGN"
+
+[node name="Ch3Title" type="Label" parent="UI/TitleScreen/Center/Layout/ChapterCards/Ch3Card/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Throne of Cinders"
+
+[node name="Ch3Desc" type="Label" parent="UI/TitleScreen/Center/Layout/ChapterCards/Ch3Card/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.72, 0.71, 0.7, 1)
+text = "Confront Malakor, the Ashen Sovereign, backed by his royal guard and blight channelers."
+autowrap_mode = 2
+
+[node name="PlayCh3Btn" type="Button" parent="UI/TitleScreen/Center/Layout/ChapterCards/Ch3Card/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+text = "Deploy Vanguard"
+
+[node name="FooterButtons" type="HBoxContainer" parent="UI/TitleScreen/Center/Layout"]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="CodexBtn" type="Button" parent="UI/TitleScreen/Center/Layout/FooterButtons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(190, 42)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+text = "Tactical Codex"
+
+[node name="QuitBtn" type="Button" parent="UI/TitleScreen/Center/Layout/FooterButtons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(190, 42)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+text = "Exit Chronicle"
+
+[node name="CodexOverlay" type="ColorRect" parent="UI"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.02, 0.02, 0.05, 0.8)
+
+[node name="Center" type="CenterContainer" parent="UI/CodexOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CodexCard" type="PanelContainer" parent="UI/CodexOverlay/Center"]
+custom_minimum_size = Vector2(720, 440)
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="UI/CodexOverlay/Center/CodexCard"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="CodexHeader" type="Label" parent="UI/CodexOverlay/Center/CodexCard/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.97, 0.82, 0.43, 1)
+theme_override_font_sizes/font_size = 24
+text = "TACTICAL CODEX"
+horizontal_alignment = 1
+
+[node name="CodexText" type="RichTextLabel" parent="UI/CodexOverlay/Center/CodexCard/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+bbcode_enabled = true
+text = "[color=#f2ca62][b]CONTROLS[/b][/color]
+• Left Click / Enter: Select unit, tile, target, or skill
+• Right Click / Esc: Cancel current targeting mode
+• W A S D: Pan camera across the battlefield
+• Q / E: Rotate camera 90° left or right
+• Middle Mouse Drag: Free-look orbit (snaps to nearest quadrant)
+• Mouse Scroll: Zoom in / out
+
+[color=#f2ca62][b]POSITIONING & COMBAT DEPTH[/b][/color]
+• [color=#5ce1ff]High Ground (+20% DMG)[/color]: Attacking from higher elevation (> 0.4m)
+• [color=#ff944d]Flank (+15% DMG)[/color]: Striking an enemy from the side
+• [color=#ff5c66]Backstab (+30% DMG, +15% CRIT)[/color]: Striking an enemy from behind
+• [color=#ffd166]Critical Strike (1.5x DMG)[/color]: Roll based on unit CRIT%
+
+[color=#f2ca62][b]CLASS SKILLS, STATUS EFFECTS & SUPPLIES[/b][/color]
+• Units regenerate [b]+5 MP[/b] at the start of every round.
+• [b]SHIELD[/b]: +5 DEF  |  [b]HASTE[/b]: +2 MOV  |  [b]BURN[/b]: -5 HP/turn  |  [b]WEAKEN[/b]: -30% ATK
+• [b]War Supplies[/b] (shared per chapter): Crimson Draught, Aether Vial, Ironbark Tonic.
+• Earn [b]EXP[/b] on hits, heals, and kills. Every [b]100 EXP[/b] triggers [color=#f2ca62]LEVEL UP[/color] (+6 HP, +5 MP, +3 ATK, +1 DEF)."
+
+[node name="CloseCodexBtn" type="Button" parent="UI/CodexOverlay/Center/CodexCard/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(160, 38)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_default_cursor_shape = 2
+text = "Close Codex"
 
 [node name="TacticsControls" parent="." instance=ExtResource("3_swndv")]
+visible = false
 
 [node name="World" type="Node3D" parent="."]
-
-[connection signal="pressed" from="UI/MapSelector/LoadMap0" to="." method="_on_load_map_0_pressed"]

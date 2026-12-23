@@ -1,52 +1,44 @@
 class_name TacticsPlayer
 extends TacticsParticipant
-## Handles player-specific actions and logic in the tactics game
-## 
-## Extends TacticsParticipant to provide player-specific functionality
-## Service: [TacticsPlayerService]
+## Handles Vanguard player-specific actions and targeting overlays.
 
-## Service handling player-specific logic and operations
 var player_serv: TacticsPlayerService
 
 
-## Initializes the TacticsPlayer node
 func _ready() -> void:
-	# Call the parent class's _ready function
 	super._ready()
-	# Initialize the player service with necessary resources
 	player_serv = TacticsPlayerService.new(res, camera, controls, arena)
 
 
-## Processes player-related physics updates
-##
-## @param _delta: Time elapsed since the last frame (unused)
 func _physics_process(_delta: float) -> void:
-	# Toggle the display of enemy stats
-	player_serv.toggle_enemy_stats(get_node("../TacticsOpponent"))
+	var opp_node: Node = get_node_or_null("../TacticsOpponent")
+	if opp_node:
+		player_serv.toggle_enemy_stats(opp_node)
 
 
-## Checks if the player's pawn is properly configured
-##
-## @return: Whether the player's pawn is configured
 func is_pawn_configured() -> bool:
 	return player_serv.is_pawn_configured(self)
 
 
-## Displays the available actions for the player's pawn
 func show_available_pawn_actions() -> void:
 	player_serv.show_available_pawn_actions()
 
 
-## Displays the available movement options for the player's pawn
 func show_available_movements() -> void:
 	player_serv.show_available_movements()
 
 
-## Displays the attackable targets for the player's pawn
 func display_attackable_targets() -> void:
 	player_serv.display_attackable_targets()
 
 
-## Initiates the movement of the player's pawn
+func display_skill_targets() -> void:
+	player_serv.display_skill_targets()
+
+
+func display_item_targets() -> void:
+	player_serv.display_item_targets()
+
+
 func move_pawn() -> void:
 	player_serv.move_pawn()

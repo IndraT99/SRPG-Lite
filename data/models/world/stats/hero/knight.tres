@@ -4,19 +4,17 @@
 
 [resource]
 script = ExtResource("1_k2p1h")
-override_name = "Oliver"
-expertise = "Knight"
+override_name = "Kaelen"
+expertise = "Aegis Bastion"
+lore_title = "Oathbound Vanguard"
 strategy = 0
 level = 1
 sprite = "res://assets/textures/actor/character/chr_pawn_knight.png"
-mp = 3
-jump = 1.0
-max_health = 50
-armor = 0
+movement = 3
+jump = 1.5
+max_health = 58
+max_mp = 30
 attack_range = 1
-attack_power = 20
-crit_rate = 5
-crit_dmg = 30
-def = 1
-stab = 1
-resi = 1
+attack_power = 18
+defense = 5
+crit_rate = 10

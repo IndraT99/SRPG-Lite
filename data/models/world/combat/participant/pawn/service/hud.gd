@@ -1,19 +1,21 @@
 class_name TacticsPawnHudService
 extends RefCounted
-## Service class for managing the HUD (Heads-Up Display) of a pawn in the tactics game
+## Service class for managing the overhead HUD of a pawn on the tactical board.
 
 
-## Updates the health display of the pawn's character UI
-##
-## @param pawn: The TacticsPawn whose health display needs to be updated
+## Updates the health display of the pawn's overhead 3D label.
 func update_character_health(pawn: TacticsPawn) -> void:
-	var _health_label: Label3D = pawn.get_node("Character/CharacterUI/HealthLabel")
-	_health_label.text = str(pawn.stats.curr_health) + "/" + str(pawn.stats.max_health)
+	var health_label: Label3D = pawn.get_node_or_null("Character/CharacterUI/HealthLabel") as Label3D
+	if health_label:
+		health_label.text = "%d/%d" % [pawn.stats.curr_health, pawn.stats.max_health]
 
 
-## Applies a tint to the pawn's sprite when it's unable to act
-##
-## @param pawn: The TacticsPawn to apply the tint to
+## Applies a subdued tint to a pawn's sprite when it has finished acting this phase.
 func tint_when_unable_to_act(pawn: TacticsPawn) -> void:
-	var _char_node: TacticsPawnSprite = pawn.get_node("Character")
-	_char_node.modulate = Color(0.5, 0.5, 0.5) if not pawn.can_act() else Color(1, 1, 1)
+	if pawn.res.is_defeated:
+		return
+	var char_node: TacticsPawnSprite = pawn.get_node("Character") as TacticsPawnSprite
+	if not pawn.can_act():
+		char_node.modulate = Color(0.55, 0.55, 0.62, 1.0)
+	elif char_node.modulate.is_equal_approx(Color(0.55, 0.55, 0.62, 1.0)):
+		char_node.modulate = Color(1.0, 1.0, 1.0, 1.0)

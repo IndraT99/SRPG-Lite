@@ -4,13 +4,17 @@
 
 [resource]
 script = ExtResource("1_gb38y")
-override_name = ""
-expertise = "Chemist"
+override_name = "Raka"
+expertise = "Pyro Alchemist"
+lore_title = "Cinder Saboteur"
 strategy = 1
 level = 1
 sprite = "res://assets/textures/actor/character/chr_pawn_chemist.png"
 movement = 4
 jump = 2.0
-max_health = 30
+max_health = 38
+max_mp = 45
 attack_range = 3
-attack_power = 12
+attack_power = 14
+defense = 2
+crit_rate = 12

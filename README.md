@@ -1,79 +1,75 @@
-![banner](./docs/img/banner.png)
-<hr>
-
-[>>> Wanna Get Started ASAP? Read Our Wiki! <<<](https://github.com/ramaureirac/godot-tactical-rpg/wiki)
+![Niskala: Crown of Ashes](./docs/img/banner.png)
 
 <hr>
 
-# About
+# Niskala: Crown of Ashes
+### *Tactical Grid Chronicles*
+
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
-[![Godot v3.4](https://img.shields.io/badge/Godot-v3.4-blue.svg)](https://github.com/ramaureirac/godot-tactical-rpg/tree/release/godot-v3.4)
-[![Godot v4.0](https://img.shields.io/badge/Godot-v4.0-blue.svg)](https://github.com/ramaureirac/godot-tactical-rpg/tree/release/godot-v4.0)
-[![Godot v4.2](https://img.shields.io/badge/Godot-v4.2-blue.svg)](https://github.com/ramaureirac/godot-tactical-rpg/tree/release/godot-v4.2)
-[![Godot v4.3](https://img.shields.io/badge/Godot-v4.3-blue.svg)](https://github.com/ramaureirac/godot-tactical-rpg/tree/release/godot-v4.3)
+[![Godot v4.3](https://img.shields.io/badge/Godot-v4.3-blue.svg)](https://godotengine.org/)
 
+**Niskala: Crown of Ashes** is a dark-fantasy 3D turn-based tactical RPG built on **Godot Engine 4.3** featuring a custom obsidian-and-gold UI theme, a 3-chapter campaign, unique class skills & MP economy, tactical elevation/flanking combat depth, shared War Supplies, status effects, EXP & leveling, and upgraded enemy AI.
 
-A simple template for making <i>tactical role-playing games</i> on [Godot Engine 4](https://godotengine.org/).
-This is not a fully functional game framework or a professional work, just a simple project made in our free time. 
-Anyways, feel free to use this sample in your own game. 
+---
 
-- You can see all of the project's features on [YouTube](https://youtu.be/lJKWlLwYDZY).
-- Another demo from [Open Source Games](https://www.youtube.com/watch?v=-AY6KEdX_3E).
-- In case you are searching for some 2d projects, check out [GDQuest](https://github.com/GDQuest/godot-2d-tactical-rpg-movement) or [TBS_GoDot](https://github.com/ja-brouil/TBS_GoDot)
-- In case you are looking for a similar pathfinding project/tutorial: [GameDevArts](https://www.youtube.com/watch?v=fYtwZdQTP5A) (Not mine)
+## Lore & Campaign
 
+When the Sovereign Ember shattered, the **Ashen Legion** rose from ruined citadels. Command four sworn heroes of the **Vanguard** across three atmospheric battlegrounds:
 
-As mentioned before, this project uses [Godot Engine 4.3](https://godotengine.org/) (and was ported quite recently), so it will no longer support previous versions of the engine. If (for some reason) you still want to use an older version of Godot, make sure to clone from the respective branch, but keep in mind that no new features will be added in the future.
+1. **Chapter I — Outpost of Whispers**: Dusk stone ridge. Defeat 3 Ashen Stalkers, 1 Cinder Warden, and 1 Void Necrolyte.
+2. **Chapter II — Sunken Sanctum**: Moonlit indigo ruins. Overcome 2 Cinder Wardens, 2 Void Necrolytes, and 2 flanking Ashen Stalkers.
+3. **Chapter III — Throne of Cinders**: Charred crimson citadel. Confront **Malakor, the Ashen Sovereign**, guarded by his royal retinue.
 
+---
 
-# Features
+## Vanguard Roster & Signature Skills
 
-- Turn-based
-- Grid movement
-- Each pawn can move and attack
-- Super basic (and stupid) enemy AI 
-- Advanced camera panning, free look, zoom and rotations
-    - Mouse, gamepad or keyboard-controlled
-    - Configurable camera stray distance (radius)
-- Blender map recognition -- [tutorial for Blender (with or without Godot Export) right here](./docs/tutorials/how-to-create-maps/README.md)!
-- Controller Support
+| Hero | Class | HP / MP | ATK / DEF / MOV / RNG | Signature Skills |
+| :--- | :--- | :---: | :---: | :--- |
+| **Kaelen** | Aegis Bastion | 58 / 30 | 18 / 5 / 3 / 1 | **Crushing Aegis** (DMG + Weaken) · **Iron Bulwark** (Heal + Shield) |
+| **Lyra** | Shadowbow | 38 / 35 | 15 / 2 / 5 / 5 | **Tempest Bolt** (Ignore 50% DEF, +25% Crit) · **Gale Stride** (Heal + Haste) |
+| **Raka** | Pyro Alchemist | 38 / 45 | 14 / 2 / 4 / 3 | **Cinder Flask** (AoE DMG + Burn) · **Elixir Mist** (AoE Heal) |
+| **Seraphina** | Astral Luminary | 36 / 55 | 13 / 2 / 4 / 3 | **Radiant Mend** (Heal + Cleanse) · **Starfall Judgment** (AoE DMG) |
 
-- Complete native Godot editor documentation across the project
-- Toggleable Debugger
-    - Sending to Output tab
-    - Disable in TacticsConfig
+**Ashen Legion Enemies**:
+- **Ashen Stalker** (*Bone Skirmisher*) — Agile ranged scout
+- **Cinder Warden** (*Grave Captain*) — Armored frontline sentinel
+- **Void Necrolyte** (*Ash Weaver*) — Casts **Necro Bolt** (DMG + Weaken)
+- **Malakor** (*Ashen Sovereign*, Chapter III Boss) — Casts **Cataclysm Cleave** (AoE DMG + Burn)
 
-### 4.3 Project refactoring:
-[View Structure Overview Diagram](https://github.com/user-attachments/assets/65bb6862-6e84-4149-af5a-047a04f413eb)
-- @mbusson made the project structure more scalable (shared assets architecture)
-    - Models: Centralized storage for class parameters & logic
-    - Modules: Self-contained reusable units (Godot Nodes)
-    - Dedicated maps directory
-    - Other smaller architecture changes to nest components logically
-- Adapted code to follow [the official GDScript style guidelines](https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/gdscript_styleguide.html#one-statement-per-line)
-- Slightly optimized framework performance
+---
 
+## Tactical Mechanics
 
+- **High Ground**: Attacking from higher elevation (`> 0.4m`) grants **+20% damage** (lower elevation: `-10%`).
+- **Flanking & Backstab**: Side attacks deal **+15% damage** (`FLANK`); rear attacks deal **+30% damage** and **+15% crit chance** (`BACKSTAB`).
+- **Critical Strikes**: Based on unit `CRIT%`, dealing **1.5× damage**.
+- **MP Regeneration & Status Effects**: All living units regenerate **+5 MP** each round.
+  - `SHIELD`: +5 DEF · `HASTE`: +2 MOV · `BURN`: -5 HP/turn (non-lethal) · `WEAKEN`: -30% ATK
+- **War Supplies** *(shared per chapter)*: **Crimson Draught** (×2, +28 HP), **Aether Vial** (×2, +25 MP), **Ironbark Tonic** (×1, +10 HP + Shield & Haste).
+- **EXP & Level-Up**: Earn EXP from attacks, skills, and kills. Every **100 EXP** grants **Level Up** (+6 HP, +5 MP, +3 ATK, +1 DEF).
+- **3D Combat Popups & Battle Chronicle**: Floating damage/heal/crit/status popups and a live BBCode tactical combat log.
 
-[![asset-store](./docs/img/asset-store.png)](https://godotengine.org/asset-library/asset/1295)
+---
 
+## Controls
 
-# Preview
+| Action | Input |
+| :--- | :--- |
+| Select Unit / Tile / Target | Left Click / `Enter` |
+| Cancel Targeting | Right Click / `Esc` |
+| Pan Camera | `W` `A` `S` `D` or screen edge |
+| Rotate Camera 90° | `Q` / `E` |
+| Free-Look Orbit | Hold Middle Mouse Button / Right Stick |
+| Zoom In / Out | Mouse Scroll Wheel |
+| Battle Speed | `1x` / `2x` toggle button in Top Bar |
 
-![preview](./docs/img/preview.png)
+---
 
-# Contribute
+## Architecture (Godot 4.3 Service–Resource)
 
-All code contributions and opened issues are welcome! However, since I want to keep this project as simple as possible, I suggest first opening an issue suggesting your idea before sending a PR. It's really sad to reject work just because it doesn't align with a project's vision or it overrides a core functionality (If that is the case, it will be better to start your own fork).
-
-I know there are a lot of entry-level game developers in here who are looking to collaborate on open-source projects (which is nice). If that's your case, check out the label "Good First Issue" in the Issues Tab. So that you can get involved in this project with simple features.
-
-
-# Special thanks
-
-- GDQuest
-- Tiny Legions
-- Miziziziz
-- TutsByKai
-- AdamCYounis
-- Almost every other guy at Godot's forums / StackOverflow
+- `data/models/` — Typed `Resource` configs & `RefCounted` services (`skill_res.gd`, `tactical_supply.gd`, `stats_res.gd`, camera, controls, arena, participant, pawn, combat, AI).
+- `data/modules/` — Reusable scene modules (`tactics_level.gd`, `tactics_arena.gd`, `pawn.gd`, `controls.gd`, `niskala_theme.gd`, `stats.gd`).
+- `assets/maps/level/` — Campaign scenes (`chapter_1_level.tscn`, `chapter_2_level.tscn`, `chapter_3_level.tscn`, `test_level.tscn`).
+- `assets/textures/` — Generated **Niskala** crest icon, dreadlord boss sprite (`vframes = 2`), unit sprites, and controller hint sheets.
+- **Custom Map Tutorial**: See [docs/tutorials/how-to-create-maps/README.md](./docs/tutorials/how-to-create-maps/README.md).

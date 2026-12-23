@@ -14,9 +14,9 @@ signal called_rotate_camera
 ## Movement speed of the camera
 @export_range(1, 100) var move_speed: int
 ## Rotation speed of the camera
-static var rot_speed: float
+static var rot_speed: float = 1.0
 ## Rotation speed setting, converted to rot_speed
-@export_range(1, 100) var rotation_speed: int:
+@export_range(1, 100) var rotation_speed: int = 10:
 	set(val):
 		rot_speed = float(val) / 10.0 # Convert rotation_speed to rot_speed
 ## Smoothing factor for camera movement
@@ -32,19 +32,19 @@ var target: Node3D = null:
 
 #region Zoom
 @export_category("Zoom")
-static var zoom_speed: float
+static var zoom_speed: float = 4.0
 ## Speed of camera zoom
-@export_range(0.01, 1) var camera_zoom_speed: float = 0.5:
+@export_range(0.01, 20.0) var camera_zoom_speed: float = 4.0:
 	set(val):
 		zoom_speed = float(val)
 ## Smoothness of zoom transition
-@export_range(0.01, 1) var zoom_smoothness: float = 0.1
+@export_range(0.01, 1) var zoom_smoothness: float = 0.65
 ## Duration of zoom transition
 @export_range(0.01, 1) var zoom_duration: float = 0.5
 ## Minimum zoom level (closest)
-@export_range(0.1, 50) var min_zoom: float = 1.0
+@export_range(5.0, 80.0) var min_zoom: float = 15.0
 ## Maximum zoom level (farthest)
-@export_range(10.0, 100.0) var max_zoom: float = 10.0
+@export_range(15.0, 100.0) var max_zoom: float = 55.0
 ## Current Field of View
 var current_fov: float = 50.0
 ## Target Field of View for smooth transition
@@ -84,14 +84,14 @@ static var is_rotating: bool = false:
 		is_rotating = val
 		DebugLog.debug_nospam("cam_rotating", val) # Log rotation state
 ## Vertical pitch rotation
-static var x_rot: int # edit for rotation
+static var x_rot: int = -30 # edit for rotation
 ## Vertical pitch rotation
-@export var vertical_rot: int:
+@export var vertical_rot: int = -30:
 	set(val):
 		x_rot = val
 ## Horizontal twist rotation
-static var y_rot: int # edit for rotation
-@export var horizontal_rot: int:
+static var y_rot: int = -45 # edit for rotation
+@export var horizontal_rot: int = -45:
 	set(val):
 		y_rot = val
 ## Roll rotation

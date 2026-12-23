@@ -4,13 +4,17 @@
 
 [resource]
 script = ExtResource("1_ednwr")
-override_name = ""
-expertise = "Archer"
+override_name = "Lyra"
+expertise = "Shadowbow"
+lore_title = "Windrunner Marksman"
 strategy = 3
 level = 1
 sprite = "res://assets/textures/actor/character/chr_pawn_archer.png"
 movement = 5
-jump = 3.0
-max_health = 35
-attack_range = 6
-attack_power = 10
+jump = 2.5
+max_health = 38
+max_mp = 35
+attack_range = 5
+attack_power = 15
+defense = 2
+crit_rate = 25

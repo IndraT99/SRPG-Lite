@@ -27,10 +27,11 @@ res = ExtResource("5_4uppb")
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = -1
-anchor_right = 0.472
-anchor_bottom = 0.457
-offset_right = 0.255981
-offset_bottom = -0.136017
+anchor_top = 0.10
+anchor_right = 0.44
+anchor_bottom = 0.55
+offset_top = 4.0
+mouse_filter = 2
 script = ExtResource("5_hgdl1")
 
 [node name="ControllerHints" type="TextureRect" parent="Hints"]
@@ -41,62 +42,326 @@ mouse_default_cursor_shape = 7
 texture = ExtResource("2_f67pw")
 stretch_mode = 5
 
-[node name="HBox" type="HBoxContainer" parent="."]
+[node name="TopBar" type="PanelContainer" parent="."]
+unique_name_in_owner = true
 layout_mode = 1
-anchors_preset = 15
+anchors_preset = 10
 anchor_right = 1.0
-anchor_bottom = 1.0
-offset_top = 3.0
-offset_right = -3.0
-offset_bottom = -4.0
+offset_left = 12.0
+offset_top = 10.0
+offset_right = -12.0
+offset_bottom = 58.0
 grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
 
-[node name="Panel" type="Panel" parent="HBox"]
-modulate = Color(1, 1, 1, 0)
+[node name="HBox" type="HBoxContainer" parent="TopBar"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="ChapterLabel" type="Label" parent="TopBar/HBox"]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
-mouse_filter = 2
+text = "Chapter I — Outpost of Whispers"
+vertical_alignment = 1
 
-[node name="Actions" type="VBoxContainer" parent="HBox"]
+[node name="PhaseLabel" type="Label" parent="TopBar/HBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 16
+text = "TURN 1 — VANGUARD PHASE"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TallyLabel" type="Label" parent="TopBar/HBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Vanguard: 4  |  Ashen: 5"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="SpeedButton" type="Button" parent="TopBar/HBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(92, 30)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+text = "1x Speed"
+
+[node name="RetreatButton" type="Button" parent="TopBar/HBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(124, 30)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+text = "Return to Title"
+
+[node name="CombatLogPanel" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -316.0
+offset_top = 68.0
+offset_right = -12.0
+offset_bottom = 246.0
+grow_horizontal = 0
+
+[node name="VBox" type="VBoxContainer" parent="CombatLogPanel"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="LogHeader" type="Label" parent="CombatLogPanel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.8, 0.4, 1)
+text = "BATTLE CHRONICLE"
+
+[node name="CombatLog" type="RichTextLabel" parent="CombatLogPanel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+bbcode_enabled = true
+scroll_following = true
+
+[node name="UnitInspector" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 12.0
+offset_top = -214.0
+offset_right = 356.0
+offset_bottom = -12.0
+grow_vertical = 0
+
+[node name="VBox" type="VBoxContainer" parent="UnitInspector"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="HeaderRow" type="HBoxContainer" parent="UnitInspector/VBox"]
+layout_mode = 2
+
+[node name="UnitNameLabel" type="Label" parent="UnitInspector/VBox/HeaderRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 18
+text = "Kaelen"
+
+[node name="UnitFactionLabel" type="Label" parent="UnitInspector/VBox/HeaderRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "VANGUARD"
+vertical_alignment = 1
+
+[node name="UnitClassLabel" type="Label" parent="UnitInspector/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.72, 0.66, 1)
+text = "Aegis Bastion — Oathbound Vanguard"
+
+[node name="UnitLevelLabel" type="Label" parent="UnitInspector/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.82, 0.42, 1)
+text = "Lv.1  (EXP 0/100)"
+
+[node name="HPTextLabel" type="Label" parent="UnitInspector/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "HP  58 / 58"
+
+[node name="HPBar" type="ProgressBar" parent="UnitInspector/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 12)
+layout_mode = 2
+show_percentage = false
+
+[node name="MPTextLabel" type="Label" parent="UnitInspector/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "MP  30 / 30"
+
+[node name="MPBar" type="ProgressBar" parent="UnitInspector/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+show_percentage = false
+
+[node name="UnitStatsLabel" type="Label" parent="UnitInspector/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "ATK 18 | DEF 5 | MOV 3 | RNG 1 | CRIT 10%"
+
+[node name="UnitStatusLabel" type="Label" parent="UnitInspector/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "No active statuses"
+
+[node name="CommandDock" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -492.0
+offset_top = -360.0
+offset_right = -12.0
+offset_bottom = -12.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+theme_override_constants/separation = 10
+alignment = 2
+
+[node name="SubMenuPanel" type="PanelContainer" parent="CommandDock"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(280, 0)
+layout_mode = 2
+size_flags_vertical = 8
+
+[node name="VBox" type="VBoxContainer" parent="CommandDock/SubMenuPanel"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="SubMenuTitle" type="Label" parent="CommandDock/SubMenuPanel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.8, 0.4, 1)
+text = "SKILLS"
+
+[node name="SubMenuList" type="VBoxContainer" parent="CommandDock/SubMenuPanel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Actions" type="VBoxContainer" parent="CommandDock"]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
 mouse_filter = 2
+theme_override_constants/separation = 6
 alignment = 2
 
-[node name="Move" type="Button" parent="HBox/Actions"]
-custom_minimum_size = Vector2(196, 64)
+[node name="Move" type="Button" parent="CommandDock/Actions"]
+custom_minimum_size = Vector2(180, 42)
 layout_mode = 2
 mouse_filter = 1
 mouse_default_cursor_shape = 2
 text = "Move"
 
-[node name="Attack" type="Button" parent="HBox/Actions"]
-custom_minimum_size = Vector2(196, 64)
+[node name="Attack" type="Button" parent="CommandDock/Actions"]
+custom_minimum_size = Vector2(180, 42)
 layout_mode = 2
 mouse_filter = 1
 mouse_default_cursor_shape = 2
 text = "Attack"
 
-[node name="Wait" type="Button" parent="HBox/Actions"]
-custom_minimum_size = Vector2(196, 64)
+[node name="Skills" type="Button" parent="CommandDock/Actions"]
+custom_minimum_size = Vector2(180, 42)
+layout_mode = 2
+mouse_filter = 1
+mouse_default_cursor_shape = 2
+text = "Skills"
+
+[node name="Items" type="Button" parent="CommandDock/Actions"]
+custom_minimum_size = Vector2(180, 42)
+layout_mode = 2
+mouse_filter = 1
+mouse_default_cursor_shape = 2
+text = "Items"
+
+[node name="Wait" type="Button" parent="CommandDock/Actions"]
+custom_minimum_size = Vector2(180, 42)
 layout_mode = 2
 mouse_filter = 1
 mouse_default_cursor_shape = 2
 text = "Wait"
 
-[node name="Debug_next_turn" type="Button" parent="HBox/Actions"]
-custom_minimum_size = Vector2(196, 64)
+[node name="Debug_next_turn" type="Button" parent="CommandDock/Actions"]
+custom_minimum_size = Vector2(180, 42)
 layout_mode = 2
 mouse_filter = 1
 mouse_default_cursor_shape = 2
-text = "Debug: End Turn"
+text = "End Phase"
 
-[node name="Cancel" type="Button" parent="HBox/Actions"]
-custom_minimum_size = Vector2(196, 64)
+[node name="Cancel" type="Button" parent="CommandDock/Actions"]
+custom_minimum_size = Vector2(180, 42)
 layout_mode = 2
 mouse_filter = 1
 mouse_default_cursor_shape = 2
 text = "Cancel"
+
+[node name="ResultOverlay" type="ColorRect" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.02, 0.02, 0.05, 0.72)
+
+[node name="Center" type="CenterContainer" parent="ResultOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ResultCard" type="PanelContainer" parent="ResultOverlay/Center"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(460, 290)
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="ResultOverlay/Center/ResultCard"]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="ResultTitleLabel" type="Label" parent="ResultOverlay/Center/ResultCard/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "VICTORY — ASHES CONQUERED"
+horizontal_alignment = 1
+
+[node name="ResultSummaryLabel" type="Label" parent="ResultOverlay/Center/ResultCard/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Chapter I — Outpost of Whispers"
+horizontal_alignment = 1
+
+[node name="Buttons" type="HBoxContainer" parent="ResultOverlay/Center/ResultCard/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="NextChapterBtn" type="Button" parent="ResultOverlay/Center/ResultCard/VBox/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(140, 42)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+text = "Next Chapter"
+
+[node name="RetryBtn" type="Button" parent="ResultOverlay/Center/ResultCard/VBox/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(130, 42)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+text = "Retry Battle"
+
+[node name="TitleBtn" type="Button" parent="ResultOverlay/Center/ResultCard/VBox/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(140, 42)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+text = "Return to Title"

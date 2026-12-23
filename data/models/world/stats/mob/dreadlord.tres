@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="StatsResource" load_steps=2 format=3 uid="uid://dniskaladread01"]
+
+[ext_resource type="Script" path="res://data/models/world/stats/stats_res.gd" id="1_dread"]
+
+[resource]
+script = ExtResource("1_dread")
+override_name = "Malakor"
+expertise = "Ashen Sovereign"
+lore_title = "Monarch of Cinders"
+strategy = 0
+level = 3
+sprite = "res://assets/textures/actor/mob/chr_pawn_dreadlord.png"
+movement = 4
+jump = 2.0
+max_health = 78
+max_mp = 60
+attack_range = 2
+attack_power = 22
+defense = 5
+crit_rate = 20

@@ -1,34 +1,53 @@
 class_name TacticsUIService
 extends RefCounted
-## Service class for managing UI-related functionalities in the Tactics game.
+## Service class for managing action menu state and controller hint overlays.
 
-## Reference to the TacticsControlsResource.
 var controls: TacticsControlsResource
 
 
-## Initializes the TacticsUIService with the necessary controls resource.
 func _init(_controls: TacticsControlsResource) -> void:
 	controls = _controls
 
 
-## Updates the controller hints based on the current input device.
+## Updates the controller hints texture based on the current input device.
 func update_controller_hints(ctrl: TacticsControls) -> void:
+	var hint_rect: TextureRect = ctrl.get_node_or_null("%ControllerHints") as TextureRect
+	if not hint_rect:
+		return
 	if controls.is_joystick:
-		ctrl.get_node("%ControllerHints").texture = ctrl.layout_xbox # Set Xbox layout if using joystick
+		hint_rect.texture = ctrl.layout_xbox
 	else:
-		ctrl.get_node("%ControllerHints").texture = ctrl.layout_pc # Set PC layout otherwise
+		hint_rect.texture = ctrl.layout_pc
 
 
-## Sets the visibility of the actions menu and updates action button states.
+## Sets visibility and enabled state of the tactical command deck.
 func set_actions_menu_visibility(v: bool, p: TacticsPawn, ctrl: TacticsControls) -> void:
-	if not ctrl.get_node("HBox/Actions").visible:
-		ctrl.get_node("HBox/Actions/Move").grab_focus() # Focus on Move action if menu wasn't visible
-	
-	ctrl.get_node("HBox/Actions").visible = v and p.can_act() # Show menu if pawn can act
-	
-	if not p:
-		return # Exit if no pawn is provided
-	
-	# Update action button states based on pawn's capabilities
-	ctrl.get_node("HBox/Actions/Move").disabled = not p.res.can_move
-	ctrl.get_node("HBox/Actions/Attack").disabled = not p.res.can_attack
+	var actions_box: VBoxContainer = ctrl.get_node_or_null("%Actions") as VBoxContainer
+	if not actions_box:
+		return
+	var can_show: bool = v and is_instance_valid(p) and p.can_act()
+	var was_visible: bool = actions_box.visible
+	actions_box.visible = can_show
+
+	if not can_show:
+		ctrl.hide_submenu()
+		return
+
+	if not was_visible:
+		var move_btn: Button = actions_box.get_node_or_null("Move") as Button
+		if move_btn and not move_btn.disabled:
+			move_btn.grab_focus()
+
+	var move_b: Button = actions_box.get_node_or_null("Move") as Button
+	var atk_b: Button = actions_box.get_node_or_null("Attack") as Button
+	var skills_b: Button = actions_box.get_node_or_null("Skills") as Button
+	var items_b: Button = actions_box.get_node_or_null("Items") as Button
+
+	if move_b:
+		move_b.disabled = not p.res.can_move
+	if atk_b:
+		atk_b.disabled = not p.res.can_attack
+	if skills_b:
+		skills_b.disabled = not p.res.can_attack or p.stats.skills.is_empty()
+	if items_b:
+		items_b.disabled = not p.res.can_attack or not ctrl.participant.supplies.has_any_items()
